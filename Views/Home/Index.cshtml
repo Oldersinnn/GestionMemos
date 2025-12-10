@@ -1,0 +1,52 @@
+﻿@{
+    ViewData["Title"] = "Panel de Control";
+}
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Bienvenido, @ViewBag.Usuario</h2>
+
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title text-primary">Nuevo memorándum</h5>
+                    <p class="card-text text-muted">Registra un nuevo comunicado oficial y genera su folio.</p>
+                    <a class="btn btn-lg btn-primary w-100" asp-controller="Home" asp-action="Create">
+                        <i class="bi bi-file-earmark-plus"></i> Crear registro
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title text-primary">Consulta general</h5>
+                    <p class="card-text text-muted">Busca, filtra y edita todos los memorándums activos o cancelados.</p>
+                    <a class="btn btn-lg btn-secondary w-100" asp-controller="Registro" asp-action="Index">
+                         <i class="bi bi-search"></i> Consultas
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title text-primary">Vistas rápidas</h5>
+                    <p class="card-text text-muted">Accede directamente a listas filtradas de documentos.</p>
+                    <div class="d-grid gap-2">
+                        <a class="btn btn-sm btn-success" asp-controller="Home" asp-action="Consultas">Activos</a>
+                        <a class="btn btn-sm btn-danger" asp-controller="Home" asp-action="Cancelar">Cancelados</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr class="mt-4 mb-4" />
+
+
+
+</div>

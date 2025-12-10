@@ -1,0 +1,69 @@
+﻿@model Gestion2.Models.MemoModel
+
+@{
+    ViewData["Title"] = "Registrar Memorándum";
+}
+
+<div class="container mt-5">
+
+    <h2>Registrar Nuevo Memorándum</h2>
+    <hr class="mb-4" />
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+
+            <div class="card p-4">
+                <div class="card-body">
+
+                    <h5 class="card-title mb-4 text-secondary">Complete los campos del memorándum:</h5>
+
+                    <form asp-controller="Home" asp-action="Create" method="post">
+
+                        <input type="hidden" asp-for="FechaRegistro" />
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">De:</label>
+                                <input asp-for="De" class="form-control" required placeholder="Origen o Remitente" />
+                                <span asp-validation-for="De" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Para:</label>
+                                <input asp-for="Para" class="form-control" required placeholder="Destinatario" />
+                                <span asp-validation-for="Para" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Asunto:</label>
+                            <textarea asp-for="Asunto" rows="2" class="form-control" required placeholder="Describe brevemente el tema principal"></textarea>
+                            <span asp-validation-for="Asunto" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="Contenido" class="form-label fw-bold">Contenido del memorándum</label>
+                            <textarea asp-for="Contenido" class="form-control" rows="8" placeholder="Cuerpo detallado del memorándum"></textarea>
+                            <span asp-validation-for="Contenido" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex gap-2 justify-content-center pt-3 border-top mt-4">
+                            <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                            <button type="submit" class="btn btn-primary">Guardar Memorándum</button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

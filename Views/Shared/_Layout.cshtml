@@ -1,0 +1,159 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Sistema de Memos</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Gestion2.styles.css" asp-append-version="true" />
+
+
+    <style>
+        /* =======================================================================
+                   ESTILOS GLOBALES
+                   ======================================================================= */
+        body {
+            /* Fondo plano y limpio, el gradiente va en el sitio.css global */
+            background-color: #F8F9FA;
+        }
+
+        /* Footer limpio */
+        footer {
+            background: #f8f9fa;
+        }
+
+        /* =======================================================================
+                   NAVBAR MINIMALISTA Y HOVER EFECTOS
+                   ======================================================================= */
+
+        .navbar {
+            /* Fondo blanco puro */
+            background-color: #FFFFFF !important;
+            /* Sombra sutil definida en site.css, aquí solo aseguramos la limpieza */
+            border-bottom: 1px solid #E9ECEF !important;
+        }
+
+        /* Marca del sitio */
+        .navbar-brand {
+            color: #212529 !important; /* Texto oscuro/negro */
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            font-size: 1.25rem;
+        }
+
+        /* Estilos base de los enlaces */
+        .nav-link {
+            color: #6C757D !important; /* Gris suave para los enlaces */
+            font-weight: 500;
+            padding: 0.5rem 1rem; /* Espaciado estándar */
+            position: relative; /* Necesario para el efecto de línea inferior */
+            transition: color 0.3s ease-in-out;
+        }
+
+            /* Efecto HOVER: Color y Línea Deslizante */
+            .nav-link:hover {
+                color: #007BFF !important; /* Azul de acento al pasar el mouse */
+                background-color: transparent;
+            }
+
+            .nav-link::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 50%;
+                width: 0;
+                height: 2px;
+                background-color: #007BFF;
+                transition: width 0.3s ease-in-out, left 0.3s ease-in-out;
+            }
+
+            .nav-link:hover::after {
+                width: 100%;
+                left: 0;
+            }
+
+        /* Estilo para el botón de acción (Registros) */
+        .nav-item .btn-action {
+            /* Usar el estilo outline para mantener el minimalismo */
+            color: #007BFF;
+            border: 1px solid #007BFF;
+            background-color: transparent;
+            font-weight: 600;
+            margin-left: 1rem;
+            transition: background-color 0.2s;
+        }
+
+            .nav-item .btn-action:hover {
+                background-color: #007BFF;
+                color: white;
+                opacity: 1;
+            }
+
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light border-bottom box-shadow mb-3">
+            <div class="container-fluid container">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Memos</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-house-door-fill"></i> Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">
+                                <i class="bi bi-shield-lock-fill"></i> Privacy
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="btn btn-action" asp-area="" asp-controller="Registro" asp-action="Index">
+                                <i class="bi bi-search"></i> Consulta General
+                            </a>
+                        </li>
+
+                        @if (Context.Session.GetString("NumEmpleado") != null)
+                        {
+                            <li class="nav-item ms-auto">
+                                <a class="btn btn-outline-danger" asp-area="" asp-controller="Home" asp-action="Logout" title="Cerrar Sesión">
+                                    <i class="bi bi-box-arrow-right"></i> Salir
+                                </a>
+                            </li>
+                        }
+
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; @DateTime.Now.Year - Sistema de Memos - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacidad</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

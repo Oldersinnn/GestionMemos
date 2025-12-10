@@ -1,0 +1,163 @@
+
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+/* Regla para los bordes de enfoque (se puede ajustar el color si se desea) */
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    /* Mantenemos el foco visible, usando un azul de contraste */
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #007BFF;
+}
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+/* =======================================================================
+   ESTILO DE HOJA DE NOTA DOBLADA (GRIS CLARO Y CONTENIDO)
+   ======================================================================= */
+
+.memo-paper {
+    position: relative;
+    /* Volver al color gris/blanco limpio */
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    padding: 30px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1), 0 0 40px rgba(0, 0, 0, 0.05) inset;
+    margin-bottom: 25px;
+    /* Asegurar que el doblez no salga del contenedor */
+    overflow: hidden;
+    z-index: 1;
+}
+
+    /* Efecto de Esquina Doblada (Contenido en la esquina superior derecha) */
+    .memo-paper:after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 30px; /* Tamaño del doblez */
+        height: 30px;
+        /* Dibujar el triángulo simulando el doblez de la esquina */
+        background: linear-gradient( to bottom left, #E9ECEF 50%, /* Color del doblez (gris claro) */
+        #E0E0E0 50% /* Color de la sombra/borde (gris oscuro) */
+        );
+        /* Cortar la esquina en forma de triángulo */
+        clip-path: polygon(100% 0%, 100% 100%, 0% 0%);
+        /* Sombra sutil para el efecto 3D */
+        box-shadow: -1px 1px 5px rgba(0, 0, 0, 0.1);
+        z-index: 10;
+    }
+
+.memo-content {
+    white-space: pre-wrap;
+    line-height: 1.6;
+    font-size: 1.05rem;
+    color: #333;
+}
+
+/* =======================================================================
+   ESTILOS MINIMALISTAS (NUEVOS ESTILOS)
+   ======================================================================= */
+
+/* 1. Fondo limpio, tipografía base y espaciado del footer (sobrescribe margin-bottom si es necesario) */
+body {
+    background-color: #F8F9FA; /* Gris muy claro, casi blanco */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #212529; /* Color de texto principal oscuro */
+    margin-bottom: 60px; /* Mantener espacio para el footer */
+}
+
+/* 2. Contenedor principal: Centrado y con ancho limitado */
+.container {
+    max-width: 1200px;
+    padding-top: 20px;
+    padding-bottom: 40px;
+}
+
+/* 3. Títulos: Limpios y bien espaciados */
+h1, h2, h3, h4 {
+    color: #007BFF; /* Azul principal */
+    font-weight: 300; /* Ligero */
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #E9ECEF; /* Línea separadora sutil */
+    padding-bottom: 0.5rem;
+}
+
+/* 4. Navbar (Simplificar y limpiar) */
+.navbar {
+    background-color: #FFFFFF !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,.05); /* Sombra muy sutil */
+    border-bottom: 1px solid #E9ECEF;
+}
+
+/* 5. Tarjetas (Cards) */
+.card {
+    border: none;
+    box-shadow: 0 0 10px rgba(0,0,0,.05);
+    border-radius: 8px;
+    background-color: #FFFFFF; /* Fondo blanco explícito */
+}
+
+/* 6. Botones (Énfasis en el color y el hover) */
+.btn-primary {
+    background-color: #007BFF;
+    border-color: #007BFF;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+    .btn-primary:hover {
+        background-color: #0056b3;
+        border-color: #0056b3;
+        transform: translateY(-1px);
+    }
+
+/* Botón secundario ajustado */
+.btn-secondary {
+    background-color: #6C757D;
+    border-color: #6C757D;
+}
+
+    .btn-secondary:hover {
+        background-color: #5a6268;
+        border-color: #545b62;
+    }
+
+/* 7. Tablas (Hacerlas más ligeras) */
+.table {
+    border: 1px solid #DEE2E6;
+    margin-top: 1rem;
+    background-color: #FFFFFF;
+}
+
+    .table thead th {
+        background-color: #E9ECEF;
+        color: #495057;
+        border-bottom: 2px solid #DEE2E6;
+    }
+
+    .table tbody tr:hover {
+        background-color: #ECECEC;
+    }
+
+/* 8. Campos de formulario */
+.form-control {
+    border-radius: 4px;
+    border: 1px solid #CED4DA;
+}
+
+/* 9. Estatus (Consistencia de colores) */
+.badge.bg-success {
+    background-color: #28A745 !important;
+}
+
+.badge.bg-danger {
+    background-color: #DC3545 !important;
+}

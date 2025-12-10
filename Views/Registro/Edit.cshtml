@@ -1,0 +1,78 @@
+﻿@model Gestion2.Models.MemoModel
+
+@{
+    ViewData["Title"] = "Editar Memorándum";
+}
+
+<div class="container mt-5">
+
+    <h2 class="text-warning">Editar Memorándum @Model.Folio / @Model.Año</h2>
+    <hr class="mb-4" />
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+
+            <div class="card p-4">
+                <div class="card-body">
+
+                    <p class="text-muted small mb-4">
+                        **Registro Inicial:** @Model.FechaRegistro.ToString("dd/MM/yyyy") |
+                        **Registrado por:** @Model.UsuarioRegistro
+                    </p>
+
+                    <form asp-controller="Registro" asp-action="Edit" method="post">
+
+                        <input type="hidden" asp-for="Id" />
+                        <input type="hidden" asp-for="Folio" />
+                        <input type="hidden" asp-for="Año" />
+                        <input type="hidden" asp-for="FechaRegistro" />
+                        <input type="hidden" asp-for="Estatus" />
+                        <input type="hidden" asp-for="UsuarioRegistro" />
+
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">De:</label>
+                                <input asp-for="De" class="form-control" required placeholder="Origen o Remitente" />
+                                <span asp-validation-for="De" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Para:</label>
+                                <input asp-for="Para" class="form-control" required placeholder="Destinatario" />
+                                <span asp-validation-for="Para" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Asunto:</label>
+                            <textarea asp-for="Asunto" rows="2" class="form-control" required placeholder="Describe brevemente el tema principal"></textarea>
+                            <span asp-validation-for="Asunto" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="Contenido" class="form-label fw-bold">Contenido del memorándum</label>
+                            <textarea asp-for="Contenido" class="form-control" rows="8" placeholder="Cuerpo detallado del memorándum"></textarea>
+                            <span asp-validation-for="Contenido" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex gap-2 justify-content-center pt-3 border-top mt-4">
+                            <a asp-controller="Registro" asp-action="Index" class="btn btn-secondary">Cancelar y Volver</a>
+                            <button type="submit" class="btn btn-warning">Guardar Cambios</button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

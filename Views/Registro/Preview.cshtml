@@ -1,0 +1,111 @@
+﻿@model Gestion2.Models.MemoModel
+
+@{
+    ViewData["Title"] = $"Memo {Model.Folio}/{Model.Año}";
+}
+
+<div class="container mt-5">
+
+    <h2>Detalle del Memorándum</h2>
+    <hr class="mb-4" />
+
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-md-12">
+
+            <div class="card p-4 shadow-sm" style="background-color: #FFFFFF;">
+                <div class="card-body">
+
+                    @if (ViewBag.Success != null)
+                    {
+                        <div class="alert alert-success">@ViewBag.Success</div>
+                    }
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">@ViewBag.Error</div>
+                    }
+
+                    <h3 class="text-center mb-4" style="color: #212529; border-bottom: none;">
+                        MEMORÁNDUM No. @Model.Folio / @Model.Año
+                    </h3>
+
+                    <table class="table table-borderless table-sm mb-4">
+                        <tbody>
+                            <tr>
+                                <td class="fw-bold" style="width: 150px;">Estatus</td>
+                                <td>
+                                    <span class="badge @(Model.Estatus == "Activo" ? "bg-success" : "bg-danger")">@Model.Estatus</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">Fecha de Registro</td>
+                                <td>@Model.FechaRegistro.ToString("dd MMMM yyyy")</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">De (Remitente)</td>
+                                <td>@Model.De</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold">Para (Destinatario)</td>
+                                <td>@Model.Para</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <hr class="mt-4 mb-4" />
+
+                    <h4 class="mb-3" style="color: #495057;">Asunto: @Model.Asunto</h4>
+
+                    <div class="memo-paper">
+                        <div class="memo-content">
+                            @Model.Contenido
+                        </div>
+                    </div>
+                    @if (Model.Cancelaciones != null && Model.Cancelaciones.Any())
+                    {
+                        <hr class="mt-5" />
+                        <h5 class="text-danger mb-3">Historial de Cancelaciones</h5>
+
+                        <table class="table table-sm">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Usuario</th>
+                                    <th>Motivo de Cancelación</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var c in Model.Cancelaciones.OrderByDescending(c => c.FechaCancelacion))
+                                {
+                                    <tr>
+                                        <td>@c.FechaCancelacion.ToString("dd/MM/yyyy HH:mm")</td>
+                                        <td>@c.UsuarioCancelo</td>
+                                        <td>@c.MotivoCancelacion</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+
+                    <hr class="mt-5" />
+
+                    <div class="d-flex gap-3 justify-content-center">
+                        <a asp-action="Index" class="btn btn-primary">Regresar a Consultas</a>
+
+                        @if (Model.Estatus == "Cancelado")
+                        {
+                            <form asp-controller="Registro" asp-action="Reactivar" method="post" onsubmit="return confirm('¿Está seguro que desea REACTIVAR este memorándum?');">
+                                <input type="hidden" name="id" value="@Model.Id" />
+                                <button type="submit" class="btn btn-success">
+                                    Reactivar Memo
+                                </button>
+                            </form>
+                        }
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>

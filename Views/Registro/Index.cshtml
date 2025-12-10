@@ -1,0 +1,122 @@
+﻿@model List<Gestion2.Models.MemoModel>
+
+@{
+    ViewData["Title"] = "Consulta General de Memorándums";
+    var anios = ViewBag.AniosDisponibles as List<int>;
+}
+
+<div class="container mt-4">
+    <h2 class="text-info">CONSULTA GENERAL Y BÚSQUEDA</h2>
+
+    <form asp-controller="Registro" asp-action="Index" method="get" class="mb-4 p-3 border rounded" style="background-color: #FFFFFF;">
+        <div class="row g-3 align-items-end">
+
+            <div class="col-md-4">
+                <label for="buscar" class="form-label">Buscar por Asunto, De o Para:</label>
+                <input type="text" name="buscar" id="buscar" class="form-control" value="@ViewBag.Buscar" placeholder="Texto a buscar..." />
+            </div>
+
+            <div class="col-md-3">
+                <label for="estatusFiltro" class="form-label">Filtrar por Estatus:</label>
+                <select name="estatusFiltro" id="estatusFiltro" class="form-select">
+                    <option value="Todos" selected="@(ViewBag.EstatusFiltro == "Todos")">Todos</option>
+                    <option value="Activo" selected="@(ViewBag.EstatusFiltro == "Activo")">Activo</option>
+                    <option value="Cancelado" selected="@(ViewBag.EstatusFiltro == "Cancelado")">Cancelado</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <label for="anioFiltro" class="form-label">Filtrar por Año:</label>
+                <select name="anioFiltro" id="anioFiltro" class="form-select">
+                    <option value="">Todos los Años</option>
+                    @if (anios != null)
+                    {
+                        foreach (var anio in anios)
+                        {
+                            <option value="@anio" selected="@(ViewBag.AnioFiltro?.ToString() == anio.ToString())">@anio</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-primary w-100">Aplicar Filtros</button>
+            </div>
+        </div>
+    </form>
+
+    <div class="d-flex justify-content-between mb-3 align-items-center">
+        <h4>Resultados Encontrados: @Model.Count</h4>
+        <a asp-controller="Registro" asp-action="ExportToExcel" class="btn btn-success">Exportar a Excel</a>
+    </div>
+
+    <table class="table table-striped table-hover table-bordered">
+        <thead style="background-color: #E9ECEF;">
+            <tr>
+                <th>Folio / Año</th>
+                <th>Fecha Reg.</th>
+                <th>De</th>
+                <th>Para</th>
+                <th>Asunto</th>
+                <th>Estatus</th>
+                <th style="width: 250px;">Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr class="@(item.Estatus == "Cancelado" ? "text-muted" : "")">
+                    <td>@item.Folio / @item.Año</td>
+                    <td>@item.FechaRegistro.ToString("dd/MM/yyyy")</td>
+                    <td>@item.De</td>
+                    <td>@item.Para</td>
+                    <td>@item.Asunto</td>
+                    <td><span class="badge @(item.Estatus == "Activo" ? "bg-success" : "bg-danger")">@item.Estatus</span></td>
+
+                    <td>
+                        <div class="d-flex gap-1">
+
+                            <a class="btn btn-sm btn-outline-primary"
+                               asp-action="Preview"
+                               asp-route-id="@item.Id"
+                               title="Ver Detalle">
+                                Ver
+                            </a>
+
+                            @if (item.Estatus == "Activo")
+                            {
+                                <a class="btn btn-sm btn-outline-warning"
+                                   asp-action="Edit"
+                                   asp-route-id="@item.Id"
+                                   title="Editar Memorándum">
+                                    Editar
+                                </a>
+
+                                <a class="btn btn-sm btn-outline-danger"
+                                   asp-action="Cancel"
+                                   asp-route-id="@item.Id"
+                                   title="Cancelar Memorándum">
+                                    Cancelar
+                                </a>
+                            }
+
+                            @if (item.Estatus == "Cancelado")
+                            {
+                                <form asp-action="Delete" asp-route-id="@item.Id" method="post"
+                                      onsubmit="return confirm('ADVERTENCIA: ¿Está seguro de que desea ELIMINAR PERMANENTEMENTE el memorándum @item.Folio/@item.Año? Esta acción es irreversible y elimina todos los registros asociados.');">
+                                    <button type="submit" class="btn btn-sm btn-dark" title="Eliminar permanentemente">
+                                        Eliminar Perm.
+                                    </button>
+                                </form>
+                            }
+
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary mt-3">Regresar al Panel</a>
+</div>

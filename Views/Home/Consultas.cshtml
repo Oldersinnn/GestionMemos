@@ -1,0 +1,13 @@
+﻿@* @model List<Gestion2.Models.MemoModel> (YA NO ES NECESARIO EL MODELO) *@
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">REDIRECCIONANDO A CONSULTA DE MEMORÁNDUM ACTIVOS...</h2>
+
+    <meta http-equiv="refresh" content="0; url=@Url.Action("Index", "Registro", new { estatusFiltro = "Activo" })" />
+
+    <div class="alert alert-info">
+        Haga click <a asp-controller="Registro" asp-action="Index" asp-route-estatusFiltro="Activo">aquí</a> si no es redirigido automáticamente.
+    </div>
+
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary mt-3">Regresar al Panel</a>
+</div>
